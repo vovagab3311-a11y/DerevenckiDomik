@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Деревенский дворик — Домашние продукты от Александра Петровича</title>
+    <link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-parchment: #f6efe2;
+            --bg-card: #fffdf9;
+            --wood-dark: #4a2e1b;
+            --wood-medium: #7a4f2e;
+            --wood-light: #d7b899;
+            --green-leaf: #3f6a42;
+            --green-light: #e6f0e4;
+            --berry-red: #9e2a2b;
+            --berry-light: #f9e6e6;
+            --text-main: #332211;
+            --shadow: 0 6px 15px rgba(74, 46, 27, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Merriweather', Georgia, serif;
+            background-color: var(--bg-parchment);
+            background-image: radial-gradient(#e2d2ba 1px, transparent 1px);
+            background-size: 24px 24px;
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Шапка */
+        header {
+            background: linear-gradient(135deg, var(--wood-dark) 0%, var(--wood-medium) 100%);
+            color: #fff8eb;
+            padding: 2rem 1rem;
+            text-align: center;
+            border-bottom: 6px solid var(--wood-light);
+            position: relative;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .header-badge {
+            display: inline-block;
+            background-color: var(--green-leaf);
+            color: #fff;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-bottom: 0.8rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border: 1px solid #90b892;
+        }
+
+        h1 {
+            font-family: 'Marck Script', cursive;
+            font-size: 3.2rem;
+            font-weight: normal;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.4);
+            color: #ffebcc;
+        }
+
+        .subtitle {
+            font-style: italic;
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 1rem;
+            color: #f0dfc8;
+        }
+
+        .address-bar {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 0, 0, 0.25);
+            padding: 0.5rem 1.2rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            border: 1px dashed var(--wood-light);
+        }
+
+        /* Основной контейнер */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        /* Приветствие дедушки */
+        .welcome-box {
+            background-color: var(--bg-card);
+            border-left: 6px solid var(--green-leaf);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2.5rem;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .welcome-avatar {
+            font-size: 3.5rem;
+            background: var(--green-light);
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            border: 2px solid var(--green-leaf);
+            flex-shrink: 0;
+        }
+
+        .welcome-text {
+            flex: 1;
+            min-width: 260px;
+        }
+
+        .welcome-text h2 {
+            font-family: 'Marck Script', cursive;
+            font-size: 2rem;
+            color: var(--wood-dark);
+            margin-bottom: 0.3rem;
+        }
+
+        /* Фильтры категорий */
+        .category-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-bottom: 2rem;
+            justify-content: center;
+        }
+
+        .category-btn {
+            background-color: var(--bg-card);
+            border: 2px solid var(--wood-light);
+            color: var(--wood-dark);
+            padding: 0.6rem 1.2rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: bold;
+            font-size: 0.95rem;
+            transition: all 0.25s ease;
+        }
+
+        .category-btn:hover, .category-btn.active {
+            background-color: var(--wood-dark);
+            color: #fff;
+            border-color: var(--wood-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+
+        /* Заголовки секций */
+        .section-title {
+            font-family: 'Marck Script', cursive;
+            font-size: 2.4rem;
+            color: var(--wood-dark);
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-divider {
+            width: 120px;
+            height: 3px;
+            background-color: var(--berry-red);
+            margin: 0 auto 2rem;
+            border-radius: 2px;
+            position: relative;
+        }
+
+        /* Сетка товаров */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3.5rem;
+        }
+
+        .product-card {
+            background-color: var(--bg-card);
+            border: 2px solid var(--wood-light);
+            border-radius: 12px;
+            padding: 1.2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, border-color 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--wood-medium);
+        }
+
+        .product-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--wood-light);
+        }
+
+        .product-icon {
+            font-size: 2.6rem;
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+
+        .product-name {
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: var(--wood-dark);
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+
+        .product-desc {
+            font-size: 0.88rem;
+            color: #5c4e41;
+            text-align: center;
+            margin-bottom: 1rem;
+            flex-grow: 1;
+        }
+
+        .product-tag {
+            font-size: 0.75rem;
+            text-align: center;
+            padding: 0.25rem 0.6rem;
+            border-radius: 12px;
+            background-color: var(--green-light);
+            color: var(--green-leaf);
+            font-weight: bold;
+            align-self: center;
+        }
+
+        .tag-berry {
+            background-color: var(--berry-light);
+            color: var(--berry-red);
+        }
+
+        .tag-new {
+            background-color: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeeba;
+        }
+
+        /* Статьи */
+        .articles-section {
+            background-color: #efe5d3;
+            padding: 3rem 1.5rem;
+            border-radius: 16px;
+            border: 2px dashed var(--wood-medium);
+            margin-bottom: 3rem;
+        }
+
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .article-card {
+            background: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            border-top: 4px solid var(--green-leaf);
+        }
+
+        .article-card h3 {
+            color: var(--wood-dark);
+            margin-bottom: 0.8rem;
+            font-size: 1.2rem;
+        }
+
+        .article-card p {
+            font-size: 0.95rem;
+            color: #443627;
+        }
+
+        /* Подвал */
+        footer {
+            background-color: var(--wood-dark);
+            color: #f0dfc8;
+            padding: 2.5rem 1rem;
+            text-align: center;
+            border-top: 6px solid var(--wood-light);
+        }
+
+        footer h3 {
+            font-family: 'Marck Script', cursive;
+            font-size: 2rem;
+            color: #ffebcc;
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-info {
+            max-width: 600px;
+            margin: 0 auto 1rem;
+            font-size: 0.95rem;
+        }
+
+        .footer-address {
+            display: inline-block;
+            background: rgba(255,255,255,0.1);
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+
+        .footer-note {
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 2.4rem; }
+            .products-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 1rem; }
+            .product-card { padding: 1rem 0.8rem; }
+            .product-name { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-badge">🌿 Экологично • С грядки • С душой</div>
+        <h1>Деревенский дворик</h1>
+        <p class="subtitle">Натуральные домашние продукты и уютные вещи от дедушки Александра Петровича</p>
+        <div class="address-bar">
+            📍 Деревня Любыш, улица Домосиловка, 1
+        </div>
+    </header>
+
+    <div class="container">
+
+        <!-- Приветствие -->
+        <div class="welcome-box">
+            <div class="welcome-avatar">👨‍🌾</div>
+            <div class="welcome-text">
+                <h2>Здравствуйте, дорогие гости!</h2>
+                <p>Меня зовут <strong>Александр Петрович</strong>. Всё, что вы найдёте в моём «Деревенском дворике», выращено и сделано своими руками в деревне Любыш. Никакой химии, только солнце, земля и забота!</p>
+            </div>
+        </div>
+
+        <h2 class="section-title">Наши дары природы</h2>
+        <div class="section-divider"></div>
+
+        <!-- Кнопки фильтрации -->
+        <div class="category-nav">
+            <button class="category-btn active" onclick="filterProducts('all')">Всё сразу</button>
+            <button class="category-btn" onclick="filterProducts('veg')">🥕 Овощи и зелень</button>
+            <button class="category-btn" onclick="filterProducts('berries')">🍓 Ягоды</button>
+            <button class="category-btn" onclick="filterProducts('fruits')">🍎 Фрукты</button>
+            <button class="category-btn" onclick="filterProducts('meat')">🥚 Мясное и яйца</button>
+            <button class="category-btn" onclick="filterProducts('preserves')">🫙 Заготовки и лес</button>
+            <button class="category-btn" onclick="filterProducts('craft')">🧺 Поделки</button>
+            <button class="category-btn" onclick="filterProducts('new')">✨ Новинки от дедушки</button>
+        </div>
+
+        <!-- Каталог товаров -->
+        <div class="products-grid" id="productsGrid">
+
+            <!-- ОВОЩИ И ЗЕЛЕНЬ -->
+            <div class="product-card" data-category="veg">
+                <div class="product-icon">🥔</div>
+                <div class="product-name">Картошка</div>
+                <div class="product-desc">Рассыпчатая, выращена без пестицидов. Идеальна для пюре и жарки.</div>
+                <span class="product-tag">Овощи</span>
+            </div>
+
+            <div class="product-card" data-category="veg">
+                <div class="product-icon">🥬</div>
+                <div class="product-name">Капуста</div>
+                <div class="product-desc">Сочная, хрустящая, отлично подходит для борща и квашения.</div>
+                <span class="product-tag">Овощи</span>
+            </div>
+
+            <div class="product-card" data-category="veg">
+                <div class="product-icon">🫜</div>
+                <div class="product-name">Свекла</div>
+                <div class="product-desc">Сладкая, бордовая, богатая витаминами. Прямо с грядки.</div>
+                <span class="product-tag">Овощи</span>
+            </div>
+
+            <div class="product-card" data-category="veg">
+                <div class="product-icon">🥕</div>
+                <div class="product-name">Морковка</div>
+                <div class="product-desc">Сочная и сладкая, хрустит так, что за ушами трещит!</div>
+                <span class="product-tag">Овощи</span>
+            </div>
+
+            <div class="product-card" data-category="veg">
+                <div class="product-icon">🧅</div>
+                <div class="product-name">Лук</div>
+                <div class="product-desc">Крепкий, ароматный, хранится всю зиму.</div>
+                <span class="product-tag">Овощи</span>
+            </div>
+
+            <div class="product-card" data-category="veg">
+                <div class="product-icon">🧄</div>
+                <div class="product-name">Чеснок</div>
+                <div class="product-desc">Ядрёный деревенский чеснок с ярким вкусом.</div>
+                <span class="product-tag">Овощи</span>
+            </div>
+
+            <div class="product-card" data-category="veg">
+                <div class="product-icon">🍅</div>
+                <div class="product-name">Помидоры</div>
+                <div class="product-desc">Спелые, мясистые, пахнут настоящим летом и солнцем.</div>
+                <span class="product-tag">Овощи</span>
+            </div>
+
+            <div class="product-card" data-category="veg">
+                <div class="product-icon">🥒</div>
+                <div class="product-name">Огурцы</div>
+                <div class="product-desc">Пупырчатые, хрустящие, без горечи.</div>
+                <span class="product-tag">Овощи</span>
+            </div>
+
+            <div class="product-card" data-category="veg">
+                <div class="product-icon">🫘</div>
+                <div class="product-name">Фасоль</div>
+                <div class="product-desc">Отборная домашняя фасоль, чистая и вызревшая.</div>
+                <span class="product-tag">Овощи</span>
+            </div>
+
+            <div class="product-card" data-category="veg">
+                <div class="product-icon">🌿</div>
+                <div class="product-name">Зелень</div>
+                <div class="product-desc">Свежий пучок ароматной зелени к любому столу.</div>
+                <span class="product-tag">Зелень</span>
+            </div>
+
+            <div class="product-card" data-category="veg">
+                <div class="product-icon">🌱</div>
+                <div class="product-name">Петрушка, кинза, укроп</div>
+                <div class="product-desc">Душистые травы, сорваны вручную.</div>
+                <span class="product-tag">Зелень</span>
+            </div>
+
+            <!-- ЯГОДЫ -->
+            <div class="product-card" data-category="berries">
+                <div class="product-icon">🍓</div>
+                <div class="product-name">Земляника</div>
+                <div class="product-desc">Лесная и садовая, невероятно душистая.</div>
+                <span class="product-tag tag-berry">Ягоды</span>
+            </div>
+
+            <div class="product-card" data-category="berries">
+                <div class="product-icon">🫐</div>
+                <div class="product-name">Черника</div>
+                <div class="product-desc">Полезная лесная ягода, полна витаминов.</div>
+                <span class="product-tag tag-berry">Ягоды</span>
+            </div>
+
+            <div class="product-card" data-category="berries">
+                <div class="product-icon">🍇</div>
+                <div class="product-name">Малина</div>
+                <div class="product-desc">Сладкая, ароматная, настоящий лесной деликатес.</div>
+                <span class="product-tag tag-berry">Ягоды</span>
+            </div>
+
+            <div class="product-card" data-category="berries">
+                <div class="product-icon">🫐</div>
+                <div class="product-name">Ежевика (Яжевика)</div>
+                <div class="product-desc">Крупная, сочная, с насыщенным вкусом.</div>
+                <span class="product-tag tag-berry">Ягоды</span>
+            </div>
+
+            <div class="product-card" data-category="berries">
+                <div class="product-icon">🔴</div>
+                <div class="product-name">Брусника</div>
+                <div class="product-desc">Кисло-сладкая лесная ягода, кладезь пользы.</div>
+                <span class="product-tag tag-berry">Ягоды</span>
+            </div>
+
+            <div class="product-card" data-category="berries">
+                <div class="product-icon">🍓</div>
+                <div class="product-name">Клубника</div>
+                <div class="product-desc">Сладкая, спелая, выращена на солнечной грядке.</div>
+                <span class="product-tag tag-berry">Ягоды</span>
+            </div>
+
+            <!-- ФРУКТЫ -->
+            <div class="product-card" data-category="fruits">
+                <div class="product-icon">🍎</div>
+                <div class="product-name">Яблоко</div>
+                <div class="product-desc">Хрустящие деревенские яблочки, наливные.</div>
+                <span class="product-tag">Фрукты</span>
+            </div>
+
+            <div class="product-card" data-category="fruits">
+                <div class="product-icon">🍐</div>
+                <div class="product-name">Груша</div>
+                <div class="product-desc">Сладкая, сочная и ароматная.</div>
+                <span class="product-tag">Фрукты</span>
+            </div>
+
+            <div class="product-card" data-category="fruits">
+                <div class="product-icon">🍒</div>
+                <div class="product-name">Вишня</div>
+                <div class="product-desc">Для варенья, компотов и просто для души.</div>
+                <span class="product-tag">Фрукты</span>
+            </div>
+
+            <div class="product-card" data-category="fruits">
+                <div class="product-icon">🍒</div>
+                <div class="product-name">Черешня</div>
+                <div class="product-desc">Крупная, сладкая, медовая.</div>
+                <span class="product-tag">Фрукты</span>
+            </div>
+
+            <div class="product-card" data-category="fruits">
+                <div class="product-icon">🟣</div>
+                <div class="product-name">Слива</div>
+                <div class="product-desc">Спелая, мягкая, с лёгкой кислинкой.</div>
+                <span class="product-tag">Фрукты</span>
+            </div>
+
+            <div class="product-card" data-category="fruits">
+                <div class="product-icon">🟡</div>
+                <div class="product-name">Алыча</div>
+                <div class="product-desc">Ароматная, идеальна для соусов и заготовок.</div>
+                <span class="product-tag">Фрукты</span>
+            </div>
+
+            <!-- ЛЕС, КОНСЕРВАЦИЯ, МЯСО -->
+            <div class="product-card" data-category="preserves">
+                <div class="product-icon">🌰</div>
+                <div class="product-name">Орехи лесные</div>
+                <div class="product-desc">Отборные лесные орехи, очищенные с любовью.</div>
+                <span class="product-tag">Дары леса</span>
+            </div>
+
+            <div class="product-card" data-category="preserves">
+                <div class="product-icon">🍄</div>
+                <div class="product-name">Грибы</div>
+                <div class="product-desc">Лесные грибочки — сушёные и маринованные.</div>
+                <span class="product-tag">Дары леса</span>
+            </div>
+
+            <div class="product-card" data-category="preserves">
+                <div class="product-icon">🫙</div>
+                <div class="product-name">Консервации домашние</div>
+                <div class="product-desc">Соленья, маринады и салаты по старинным рецептам.</div>
+                <span class="product-tag">Заготовки</span>
+            </div>
+
+            <div class="product-card" data-category="meat">
+                <div class="product-icon">🥓</div>
+                <div class="product-name">Сало</div>
+                <div class="product-desc">Домашнее, прослоечное, с чесночком и перцем.</div>
+                <span class="product-tag">Мясное</span>
+            </div>
+
+            <div class="product-card" data-category="meat">
+                <div class="product-icon">🥚</div>
+                <div class="product-name">Яйцо</div>
+                <div class="product-desc">Деревенские куриные яйца с ярким желтком.</div>
+                <span class="product-tag">Домашнее</span>
+            </div>
+
+            <div class="product-card" data-category="meat">
+                <div class="product-icon">🐖</div>
+                <div class="product-name">Поросёнок</div>
+                <div class="product-desc">Выращен на натуральном корме в чистоте.</div>
+                <span class="product-tag">Мясное</span>
+            </div>
+
+            <div class="product-card" data-category="meat">
+                <div class="product-icon">🐔</div>
+                <div class="product-name">Курица</div>
+                <div class="product-desc">Домашняя птица для наваристого бульона и жаркого.</div>
+                <span class="product-tag">Мясное</span>
+            </div>
+
+            <!-- ПОДЕЛКИ -->
+            <div class="product-card" data-category="craft">
+                <div class="product-icon">🧺</div>
+                <div class="product-name">Корзина</div>
+                <div class="product-desc">Плетёная вручную из лозы, прочная и красивая.</div>
+                <span class="product-tag">Поделки</span>
+            </div>
+
+            <div class="product-card" data-category="craft">
+                <div class="product-icon">🧹</div>
+                <div class="product-name">Веник</div>
+                <div class="product-desc">Натуральный банный веник, связанный с душой.</div>
+                <span class="product-tag">Поделки</span>
+            </div>
+
+            <!-- ДОБАВЛЕНО ОТ СЕБЯ (НОВИНКИ) -->
+            <div class="product-card" data-category="new">
+                <div class="product-icon">🍯</div>
+                <div class="product-name">Мёд цветочный</div>
+                <div class="product-desc">Ароматный, натуральный, собран с местной пасеки.</div>
+                <span class="product-tag tag-new">Новинка</span>
+            </div>
+
+            <div class="product-card" data-category="new">
+                <div class="product-icon">🥛</div>
+                <div class="product-name">Творог и сметана</div>
+                <div class="product-desc">Свежая домашняя молочная продукция с утра.</div>
+                <span class="product-tag tag-new">Новинка</span>
+            </div>
+
+            <div class="product-card" data-category="new">
+                <div class="product-icon">🌻</div>
+                <div class="product-name">Семечки и тыква</div>
+                <div class="product-desc">Отборные семена подсолнечника и сладкая тыква.</div>
+                <span class="product-tag tag-new">Новинка</span>
+            </div>
+
+            <div class="product-card" data-category="new">
+                <div class="product-icon">🍵</div>
+                <div class="product-name">Иван-чай и травы</div>
+                <div class="product-desc">Ферментированный чай и сушёные сборы для здоровья.</div>
+                <span class="product-tag tag-new">Новинка</span>
+            </div>
+
+        </div>
+
+        <!-- Статьи -->
+        <div class="articles-section">
+            <h2 class="section-title">Почему домашнее лучше магазинного?</h2>
+            <div class="section-divider"></div>
+
+            <div class="articles-grid">
+                <article class="article-card">
+                    <h3>🌱 1. С грядки — сразу к вам на стол</h3>
+                    <p>Магазинные овощи и фрукты часто срывают зелёными, чтобы они пережили долгую перевозку. Их обрабатывают воском и химикатами для долгого хранения. А у Александра Петровича всё созревает под солнцем и попадает к вам свежим, сохраняя максимум витаминов и настоящий деревенский вкус детства.</p>
+                </article>
+
+                <article class="article-card">
+                    <h3>🥚 2. Честный состав без антибиотиков</h3>
+                    <p>Домашние яйца, мясо и птица выращены на натуральных зерновых кормах и свежей зелени. Никаких гормонов роста и стимуляторов. Желток у домашних яиц ярко-оранжевый, а бульон получается золотистым и наваристым, как у бабушки в печи.</p>
+                </article>
+
+                <article class="article-card">
+                    <h3>🫙 3. Заготовки с любовью и без химии</h3>
+                    <p>В домашних консервациях и соленьях нет консервантов, усилителей вкуса и красителей. Только отборные овощи, чистая колодезная вода, соль, сахар и душистые травы. Каждая баночка закрыта с молитвой и заботой о вашем здоровье.</p>
+                </article>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <h3>Деревенский дворик</h3>
+        <p class="footer-info">Хозяин: Александр Петрович<br>Продукты выращены с любовью в экологически чистом месте.</p>
+        <div class="footer-address">
+            📍 Деревня Любыш, улица Домосиловка, 1
+        </div>
+        <p class="footer-note">Приезжайте в гости или договаривайтесь о доставке по телефону.</p>
+    </footer>
+
+    <script>
+        function filterProducts(category) {
+            const cards = document.querySelectorAll('.product-card');
+            const buttons = document.querySelectorAll('.category-btn');
+
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            cards.forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
